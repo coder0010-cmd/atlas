@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --atlas-bg: #04080a;
+    --atlas-panel: rgba(8, 16, 20, 0.78);
+    --atlas-border: rgba(45, 212, 191, 0.14);
+    --atlas-border-strong: rgba(45, 212, 191, 0.34);
+    --atlas-teal: #14b8a6;
+    --atlas-cyan: #67e8f9;
+    --atlas-text: #eef5f4;
+    --atlas-muted: #8ca3a5;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--atlas-bg);
+    color: var(--atlas-text);
+    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+    color-scheme: dark;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+.font-mono-sci {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Obsidian Medical frosted glass panels */
+.atlas-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 18, 22, 0.84) 0%,
+    rgba(5, 11, 14, 0.9) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(94, 234, 212, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 60px -28px rgba(0, 0, 0, 0.95);
+}
+
+.atlas-glass-subtle {
+  background: rgba(8, 16, 20, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(94, 234, 212, 0.12);
+}
+
+/* Subtle biomedical viewport grid */
+.atlas-viewport-bg {
+  background:
+    radial-gradient(ellipse 64% 58% at 50% 42%, rgba(20, 184, 166, 0.11) 0%, rgba(7, 17, 22, 0.92) 56%, #030608 100%);
+}
+
+/* Custom thin medical scrollbars */
+.atlas-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.atlas-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.atlas-scroll::-webkit-scrollbar-thumb {
+  background: rgba(45, 212, 191, 0.22);
+  border-radius: 999px;
+}
+
+.atlas-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(45, 212, 191, 0.45);
+}
+
+/* Sleek scientific range sliders */
+input[type='range'].atlas-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(94, 234, 212, 0.18);
+  outline: none;
+}
+
+input[type='range'].atlas-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #2dd4bf;
+  border: 2px solid #04080a;
+  box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.7);
+  cursor: pointer;
+}
+
+input[type='range'].atlas-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: #2dd4bf;
+  border: 2px solid #04080a;
+  cursor: pointer;
+}
+
+@keyframes atlasPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.atlas-pulse {
+  animation: atlasPulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-pulse {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
