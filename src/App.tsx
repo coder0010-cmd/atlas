@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AttributionModal } from './components/AttributionModal';
+import { AxiomCompanion } from './components/AxiomCompanion';
 import { ConnectionsView } from './components/ConnectionsView';
 import { MicroExplorerView } from './components/micro/MicroExplorerView';
 import { SearchModal } from './components/SearchModal';
@@ -1130,6 +1131,25 @@ export function App() {
       />
 
       <AttributionModal open={attributionOpen} onClose={() => setAttributionOpen(false)} />
+      <AxiomCompanion
+        projectName="PROJECT A.T.L.A.S."
+        accentHex="#2dd4bf"
+        positionClass="bottom-16 right-4 lg:bottom-20 lg:right-[336px]"
+        quickPrompts={['Where am I?', 'Explain X-Ray mode', 'Dataset limits']}
+        getLiveContext={() =>
+          `View=${viewMode}, System=${activeSystem}, X-Ray=${xrayMode ? 'ON' : 'OFF'}, Section=${sectionMode}${selectedStructure ? `, Selected="${selectedStructure.name}"` : ''}, Meshes=${catalog.length}`
+        }
+        localAnswer={(q, ctx) => {
+          const l = q.toLowerCase();
+          if (l.includes('limit') || l.includes('diagnost')) {
+            return `A.T.L.A.S. uses adult male reference anatomy from Z-Anatomy (CC-BY-SA 4.0) & BodyParts3D (CC-BY-SA 2.1 JP). It is **educational only**, not a diagnostic tool.`;
+          }
+          if (l.includes('x-ray') || l.includes('xray')) {
+            return `**X-Ray Mode** fades outer skeletal/superficial structures so internal organs and neurovascular pathways stay inspectable in 3D space. Toggle **Section** to slice along coronal, sagittal, or axial planes.`;
+          }
+          return `Synced to **PROJECT A.T.L.A.S.** (${ctx}). Click any structure in the 3D viewport or press **Ctrl+K** to search ${catalog.length || '2,094+'} real meshes.`;
+        }}
+      />
     </div>
   );
 }
